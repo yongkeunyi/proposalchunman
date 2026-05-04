@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>충청남도 K-MediWell 치유관광 대국 사업계획서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pine:    #1a4a2e;
+  --pine2:   #2d7a4f;
+  --pine3:   #4aaa72;
+  --gold:    #b8860b;
+  --gold2:   #d4a017;
+  --gold3:   #f0c040;
+  --earth:   #6b4c2a;
+  --cream:   #faf6ef;
+  --paper:   #f2ede3;
+  --ink:     #1a1a2e;
+  --ink2:    #2c2c4a;
+  --mist:    #e8f0e8;
+  --crimson: #8b2020;
+  --sky:     #1a3a5c;
+  --white:   #ffffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden}
+
+/* ── NAV ── */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:999;height:56px;background:rgba(26,74,46,0.97);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:0 40px;transform:translateY(-100%);transition:transform .4s ease}
+.topnav.on{transform:translateY(0)}
+.topnav-logo{color:var(--gold3);font-weight:700;font-size:15px;letter-spacing:2px}
+.topnav-links{display:flex;gap:24px;list-style:none}
+.topnav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:11px;letter-spacing:2px;transition:color .2s}
+.topnav-links a:hover{color:var(--gold3)}
+
+/* ── COVER ── */
+.cover{min-height:100vh;background:var(--pine);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 40px;overflow:hidden}
+.cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 100% 80% at 50% 0%,rgba(212,160,23,.14) 0%,transparent 60%),radial-gradient(ellipse 60% 100% at 0% 100%,rgba(26,74,46,.8) 0%,transparent 50%),radial-gradient(ellipse 50% 70% at 100% 50%,rgba(45,122,79,.4) 0%,transparent 60%)}
+.cover-pattern{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,var(--gold3) 0,var(--gold3) 1px,transparent 0,transparent 50%);background-size:20px 20px}
+.cover-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;background:rgba(212,160,23,.18);border:1px solid rgba(212,160,23,.5);padding:8px 22px;border-radius:40px;color:var(--gold3);font-size:12px;letter-spacing:3px;margin-bottom:28px;animation:fadeUp .8s ease both}
+.cover-kicker{position:relative;z-index:2;color:rgba(255,255,255,.5);font-size:12px;letter-spacing:5px;margin-bottom:20px;animation:fadeUp .8s ease .15s both}
+.cover-title{position:relative;z-index:2;margin-bottom:20px;animation:fadeUp .8s ease .3s both}
+.cover-title h1{font-family:'Noto Serif KR',serif;font-size:clamp(30px,5.5vw,64px);color:#fff;line-height:1.2;font-weight:700}
+.cover-title h1 .hl{color:var(--gold3)}
+.cover-sub{position:relative;z-index:2;color:rgba(255,255,255,.65);font-size:clamp(13px,1.8vw,16px);margin-bottom:48px;letter-spacing:1px;animation:fadeUp .8s ease .45s both}
+.cover-meta-row{position:relative;z-index:2;display:flex;gap:0;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s ease .6s both;border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden;max-width:860px;width:100%}
+.cover-meta-item{flex:1;min-width:160px;padding:20px 24px;border-right:1px solid rgba(255,255,255,.1);text-align:left}
+.cover-meta-item:last-child{border-right:none}
+.cover-meta-item .mlabel{color:rgba(255,255,255,.4);font-size:9px;letter-spacing:4px;margin-bottom:6px;text-transform:uppercase}
+.cover-meta-item .mval{color:#fff;font-size:13px;font-weight:500;line-height:1.5}
+.cover-scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.3);font-size:10px;letter-spacing:4px;animation:bounce 2.5s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ── SECTION SHELL ── */
+.sec{position:relative}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+.sec-head{text-align:center;padding:76px 0 48px}
+.sec-eye{font-size:10px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.sec-h2{font-family:'Noto Serif KR',serif;font-size:clamp(22px,4vw,42px);font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:18px}
+.sec-desc{color:#666;font-size:14px;max-width:580px;margin:0 auto;line-height:1.9}
+.rule{width:52px;height:3px;background:var(--gold);margin:18px auto 0}
+
+/* dark head variant */
+.dark-head .sec-h2{color:#fff}
+.dark-head .sec-desc{color:rgba(255,255,255,.55)}
+.dark-head .rule{background:var(--gold3)}
+.dark-head .sec-eye{color:var(--gold3)}
+
+/* ── PROCLAMATION ── */
+.proc{background:var(--ink2);padding:80px 40px;overflow:hidden;position:relative}
+.proc::after{content:'선공공약';position:absolute;font-family:'Noto Serif KR',serif;font-size:260px;font-weight:900;color:rgba(255,255,255,.025);top:-30px;right:-40px;line-height:1;pointer-events:none}
+.proc-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1}
+.proc-left .tag{display:inline-block;background:var(--gold);color:#fff;font-size:10px;letter-spacing:3px;padding:4px 14px;border-radius:2px;margin-bottom:20px}
+.proc-left h2{font-family:'Noto Serif KR',serif;font-size:clamp(20px,3.2vw,36px);color:#fff;font-weight:700;line-height:1.45;margin-bottom:22px}
+.proc-left p{color:rgba(255,255,255,.7);font-size:14px;line-height:1.95}
+.proc-right{display:flex;flex-direction:column;gap:16px}
+.pledge-item{background:rgba(255,255,255,.05);border-left:3px solid var(--gold);padding:18px 22px;border-radius:0 4px 4px 0;transition:background .3s}
+.pledge-item:hover{background:rgba(255,255,255,.09)}
+.pledge-item .pnum{font-family:'Noto Serif KR',serif;font-size:26px;color:rgba(212,160,23,.3);font-weight:900;line-height:1;margin-bottom:4px}
+.pledge-item h4{color:var(--gold3);font-size:14px;font-weight:600;margin-bottom:6px}
+.pledge-item p{color:rgba(255,255,255,.65);font-size:13px;line-height:1.75}
+
+/* ── LAW SECTION ── */
+.law-sec{background:var(--mist);padding-bottom:80px}
+.law-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.law-card{background:#fff;border-top:4px solid var(--pine2);padding:30px 26px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s}
+.law-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.1)}
+.law-card .art{display:inline-block;background:var(--pine2);color:#fff;font-size:9px;letter-spacing:2px;padding:3px 10px;border-radius:2px;margin-bottom:14px}
+.law-card .lnum{font-family:'Noto Serif KR',serif;font-size:44px;color:var(--pine2);opacity:.15;line-height:1;margin-bottom:6px}
+.law-card h3{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.45}
+.law-card p{font-size:13px;color:#666;line-height:1.8}
+
+/* ── CHUNGNAM ASSETS ── */
+.asset-sec{background:var(--cream);padding-bottom:80px}
+.asset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.asset-card{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);display:flex;gap:0;transition:transform .3s}
+.asset-card:hover{transform:translateY(-4px)}
+.asset-icon-box{width:88px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--mist)}
+.asset-body{padding:22px 24px}
+.asset-body h4{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.asset-body p{font-size:13px;color:#666;line-height:1.8}
+.asset-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.atag{background:var(--mist);color:var(--pine);font-size:10px;padding:2px 10px;border-radius:20px;letter-spacing:.5px}
+
+/* ── 5대 전략 ── */
+.strategy-sec{background:var(--pine);padding-bottom:80px}
+.strat-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.strat-card{padding:36px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.08);transition:background .3s;cursor:default}
+.strat-card:last-child{border-right:none}
+.strat-card:hover{background:rgba(255,255,255,.06)}
+.strat-icon{font-size:36px;margin-bottom:16px;display:block}
+.strat-num{color:var(--gold3);font-family:'Noto Serif KR',serif;font-size:40px;font-weight:900;opacity:.2;line-height:1;margin-bottom:4px}
+.strat-title{color:#fff;font-size:14px;font-weight:600;margin-bottom:10px;line-height:1.4}
+.strat-desc{color:rgba(255,255,255,.55);font-size:12px;line-height:1.8}
+.strat-detail{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.strat-detail-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:30px;border-radius:4px}
+.strat-detail-item h4{color:var(--gold3);font-size:15px;font-weight:600;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.strat-detail-item ul{list-style:none}
+.strat-detail-item ul li{color:rgba(255,255,255,.7);font-size:13px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:flex-start;gap:10px}
+.strat-detail-item ul li::before{content:'▸';color:var(--gold3);font-size:11px;margin-top:3px;flex-shrink:0}
+
+/* ── PROGRAM ── */
+.prog-sec{background:var(--paper);padding-bottom:80px}
+.prog-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+.prog-flow::before{content:'';position:absolute;top:64px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--pine2),var(--gold),var(--crimson))}
+.prog-step{text-align:center;padding:0 12px;position:relative;z-index:1}
+.prog-circle{width:128px;height:128px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 22px;font-size:28px;box-shadow:0 10px 36px rgba(0,0,0,.18);transition:transform .3s;cursor:default}
+.prog-circle:hover{transform:scale(1.06)}
+.prog-circle .pstep{font-size:9px;letter-spacing:2px;opacity:.7;margin-bottom:2px}
+.prog-step:nth-child(1) .prog-circle{background:var(--pine)}
+.prog-step:nth-child(2) .prog-circle{background:var(--sky)}
+.prog-step:nth-child(3) .prog-circle{background:var(--gold)}
+.prog-step:nth-child(4) .prog-circle{background:var(--crimson)}
+.prog-step h4{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.prog-step p{font-size:12px;color:#666;line-height:1.75}
+.prog-detail{margin-top:60px;display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.prog-detail-card{background:#fff;border-radius:4px;padding:28px 30px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.prog-detail-card h4{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:700;color:var(--pine);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.prog-detail-card h4 span{font-size:22px}
+.prog-detail-card p{font-size:13px;color:#555;line-height:1.9;margin-bottom:14px}
+.prog-tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{background:var(--mist);color:var(--pine);font-size:11px;padding:3px 12px;border-radius:20px}
+
+/* ── ZONES ── */
+.zone-sec{background:var(--ink2);padding-bottom:80px}
+.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.zone-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:30px 26px;border-radius:4px;position:relative;overflow:hidden;transition:all .3s}
+.zone-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pine3),var(--gold3))}
+.zone-card:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
+.zone-card .zi{font-size:36px;margin-bottom:14px;display:block}
+.zone-card h4{color:var(--gold3);font-size:15px;font-weight:600;margin-bottom:8px}
+.zone-card .loc{color:rgba(255,255,255,.4);font-size:11px;letter-spacing:2px;margin-bottom:10px}
+.zone-card p{color:rgba(255,255,255,.65);font-size:13px;line-height:1.8}
+
+/* ── TIMELINE ── */
+.time-sec{background:var(--cream);padding-bottom:80px}
+.tl{position:relative;margin-top:56px}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--pine2),var(--gold),rgba(0,0,0,0));transform:translateX(-50%)}
+.tl-item{display:flex;gap:48px;align-items:flex-start;margin-bottom:48px;position:relative}
+.tl-item:nth-child(even){flex-direction:row-reverse;text-align:right}
+.tl-dot{position:absolute;left:50%;top:10px;width:20px;height:20px;border-radius:50%;background:var(--pine2);transform:translateX(-50%);box-shadow:0 0 0 5px rgba(45,122,79,.25);z-index:1}
+.tl-item:nth-child(3) .tl-dot,.tl-item:nth-child(5) .tl-dot{background:var(--gold)}
+.tl-box{width:calc(50% - 56px);background:#fff;border-radius:4px;padding:24px 28px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.tl-item:nth-child(even) .tl-box{margin-left:auto}
+.tl-date{color:var(--pine2);font-size:10px;letter-spacing:3px;margin-bottom:8px;font-weight:500}
+.tl-box h4{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.tl-box p{color:#666;font-size:13px;line-height:1.8}
+
+/* ── BUDGET ── */
+.budget-sec{background:var(--paper);padding-bottom:80px}
+.budget-wrap{overflow-x:auto;margin-top:48px}
+.btable{width:100%;border-collapse:collapse;font-size:14px}
+.btable thead tr{background:var(--pine)}
+.btable th{padding:15px 18px;text-align:left;color:#fff;font-weight:500;font-size:12px;letter-spacing:1px}
+.btable td{padding:13px 18px;border-bottom:1px solid #e4e4e4;color:#444}
+.btable tr:hover td{background:rgba(45,122,79,.04)}
+.btable .total tr td{background:var(--pine2);color:#fff;font-weight:700;font-size:15px;border:none}
+.btable .cat{color:var(--pine);font-weight:500}
+.btable .amt{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:700;color:var(--ink)}
+.btable .total .amt{color:#fff}
+.budget-note{margin-top:24px;padding:22px 26px;background:rgba(45,122,79,.07);border-left:4px solid var(--pine2);border-radius:2px;font-size:13px;color:#444;line-height:1.9}
+
+/* ── IMPACT ── */
+.impact-sec{background:linear-gradient(135deg,var(--pine) 0%,#0d3d1f 100%);padding-bottom:80px}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.impact-card{text-align:center;background:rgba(255,255,255,.08);border-radius:4px;border-top:3px solid var(--gold3);padding:34px 16px;transition:transform .3s}
+.impact-card:hover{transform:translateY(-5px)}
+.impact-card .big{font-family:'Noto Serif KR',serif;font-size:clamp(32px,4.5vw,52px);color:var(--gold3);font-weight:900;line-height:1;margin-bottom:6px}
+.impact-card .unit{color:rgba(255,255,255,.55);font-size:13px}
+.impact-card p{color:rgba(255,255,255,.65);font-size:12px;margin-top:10px;line-height:1.6}
+
+/* ── CLOSING ── */
+.closing{background:var(--ink);padding:80px 40px;text-align:center;position:relative;overflow:hidden}
+.closing::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(184,134,11,.09) 0%,transparent 70%)}
+.closing-q{position:relative;z-index:1;max-width:780px;margin:0 auto 60px}
+.closing-q .qm{font-family:'Noto Serif KR',serif;font-size:90px;color:rgba(212,160,23,.2);line-height:.8;margin-bottom:18px}
+.closing-q blockquote{font-family:'Noto Serif KR',serif;font-size:clamp(16px,2.4vw,24px);color:rgba(255,255,255,.85);line-height:1.75;font-weight:400}
+.closing-q cite{display:block;margin-top:22px;color:var(--gold3);font-size:12px;letter-spacing:3px;font-style:normal}
+.sig-box{position:relative;z-index:1;display:inline-block;border:1px solid rgba(212,160,23,.3);padding:36px 56px;text-align:left}
+.sig-label{color:var(--gold3);font-size:9px;letter-spacing:5px;margin-bottom:14px;text-transform:uppercase}
+.sig-org{color:#fff;font-family:'Noto Serif KR',serif;font-size:18px;font-weight:600;margin-bottom:6px}
+.sig-name{color:rgba(255,255,255,.6);font-size:13px;letter-spacing:1px}
+.sig-date{color:rgba(255,255,255,.3);font-size:11px;letter-spacing:3px;margin-top:18px}
+
+/* ── ANIMATIONS ON SCROLL ── */
+.anim{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.anim.in{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .cover-meta-row,.proc-inner,.strat-cards,.prog-flow,.impact-grid{display:block}
+  .law-grid,.asset-grid,.zone-grid,.prog-detail,.strat-detail{grid-template-columns:1fr}
+  .tl::before{left:18px}
+  .tl-item,.tl-item:nth-child(even){flex-direction:column;text-align:left}
+  .tl-dot{left:18px}
+  .tl-box,.tl-item:nth-child(even) .tl-box{width:calc(100% - 50px);margin-left:50px}
+  .wrap{padding:0 20px}
+  .topnav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav" id="nav">
+  <div class="topnav-logo">충남 K-MediWell</div>
+  <ul class="topnav-links">
+    <li><a href="#proc">선공공약</a></li>
+    <li><a href="#law">법적근거</a></li>
+    <li><a href="#assets">충남자원</a></li>
+    <li><a href="#strat">5대전략</a></li>
+    <li><a href="#prog">프로그램</a></li>
+    <li><a href="#zone">지구지정</a></li>
+    <li><a href="#time">로드맵</a></li>
+    <li><a href="#impact">기대효과</a></li>
+  </ul>
+</nav>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-badge">🌿 2026년 충남도지사 선공공약 · K-MediWell 사업계획서</div>
+  <div class="cover-kicker">CHUNGCHEONGNAM-DO HEALING TOURISM MASTERPLAN</div>
+  <div class="cover-title">
+    <h1>충청남도를<br><span class="hl">치유관광 대국</span>의<br>대표 주자로</h1>
+  </div>
+  <div class="cover-sub">
+    치유관광산업 육성에 관한 법률 (2026. 4. 9. 시행) 기반<br>
+    지역관광시대를 여는 K-MediWell 글로벌 치유관광 거점화 사업계획서
+  </div>
+  <div class="cover-meta-row">
+    <div class="cover-meta-item">
+      <div class="mlabel">제출 기관</div>
+      <div class="mval">충청남도지사 후보 귀중</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="mlabel">사업 주체</div>
+      <div class="mval">국립공주대학교 K-MediWell 프로젝트팀</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="mlabel">책임 교수</div>
+      <div class="mval">이용근 교수<br>스마트의료웰니스관광대학원</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="mlabel">사업 목표</div>
+      <div class="mval">충남 치유관광산업지구 3개소<br>2028년까지 지정·운영</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="mlabel">제출일</div>
+      <div class="mval">2026. 6. 3<br>지방선거일 선공공약 제안</div>
+    </div>
+  </div>
+  <div class="cover-scroll">▼ SCROLL DOWN</div>
+</section>
+
+<!-- PROCLAMATION -->
+<section class="proc" id="proc">
+  <div class="wrap">
+    <div class="proc-inner">
+      <div class="proc-left">
+        <div class="tag">선공공약 · 5대 핵심 과제</div>
+        <h2>충청남도가<br>대한민국<br>치유관광의<br>표준을 만든다</h2>
+        <p>충남은 이미 치유관광 대국이 될 자격을 갖추고 있습니다. 백제 문화의 정신, 금강의 생명력, 안면도의 해양 치유력, 보령의 머드·온천, 공주·부여의 역사 치유 공간. 이 모든 자원이 2026년 4월 9일 시행된 치유관광산업 육성에 관한 법률이라는 법적 토대 위에서 글로벌 경쟁력을 가진 치유관광 산업으로 재탄생합니다. 충남 도지사가 시·도지사 신청권을 갖는 치유관광산업지구 지정을 선제적으로 추진하면, 충남이 전국 1호 치유관광산업지구 탄생지가 됩니다.</p>
+      </div>
+      <div class="proc-right">
+        <div class="pledge-item anim">
+          <div class="pnum">01</div>
+          <h4>충남 치유관광산업지구 전국 1호 지정</h4>
+          <p>안면도·공주·보령·태안·아산 등 5개 권역을 치유관광산업지구로 신청, 문체부 1호 지정 선점</p>
+        </div>
+        <div class="pledge-item anim">
+          <div class="pnum">02</div>
+          <h4>K-MediWell 뇌과학 치유 프로그램 도입</h4>
+          <p>공주대 스마트의료웰니스관광대학원과 MOU 체결, EEG 뇌파 기반 충남형 치유관광 표준 프로그램 개발</p>
+        </div>
+        <div class="pledge-item anim">
+          <div class="pnum">03</div>
+          <h4>충남 치유관광 전문인력 1,000명 양성</h4>
+          <p>K-BEPC 인증 전문가, 산림치유사, 온천치유사, 해양치유사 등 치유관광 특화 일자리 창출</p>
+        </div>
+        <div class="pledge-item anim">
+          <div class="pnum">04</div>
+          <h4>충남 치유관광 글로벌 K-MediWell 수출</h4>
+          <p>일본·중국·동남아 대상 충남 치유관광 eBook 플랫폼 및 해외 K-MediWell 센터 설립 추진</p>
+        </div>
+        <div class="pledge-item anim">
+          <div class="pnum">05</div>
+          <h4>지역관광시대 충남 모델 전국 확산</h4>
+          <p>서울·수도권 중심 관광에서 벗어나 충남이 대한민국 치유관광의 허브로 지역관광 르네상스 주도</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAW -->
+<section class="law-sec sec" id="law">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eye">// 법적 근거 · Legal Foundation</div>
+      <h2 class="sec-h2">치유관광산업 육성에 관한 법률<br>충남이 활용해야 할 핵심 조항</h2>
+      <p class="sec-desc">2026년 4월 9일 시행. 시·도지사가 신청하는 치유관광산업지구 지정이 핵심이다.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="law-grid">
+      <div class="law-card anim">
+        <div class="lnum">01</div>
+        <span class="art">제20조 · 산업지구 지정</span>
+        <h3>시·도지사 신청으로 치유관광산업지구 지정</h3>
+        <p>문체부 장관은 <strong>시·도지사의 신청</strong>에 의해 치유관광산업지구를 지정할 수 있다. 충남 도지사가 선제 신청하면 전국 1호 지정 가능.</p>
+      </div>
+      <div class="law-card anim">
+        <div class="lnum">02</div>
+        <span class="art">제5조 · 기본계획</span>
+        <h3>5년 단위 국가 기본계획 수립 의무화</h3>
+        <p>문체부 장관이 5년마다 치유관광산업 기본계획을 수립·시행하도록 <strong>의무화</strong>. 충남 모델이 기본계획에 포함되면 지속적 국비 지원 확보.</p>
+      </div>
+      <div class="law-card anim">
+        <div class="lnum">03</div>
+        <span class="art">제11·12조 · 인증</span>
+        <h3>우수치유관광시설 인증 제도 운영</h3>
+        <p>문체부 장관이 우수 치유관광시설을 공식 <strong>인증</strong>하고 인센티브를 제공. 충남 시설이 우선 인증받을 수 있는 기반을 선제적으로 구축.</p>
+      </div>
+      <div class="law-card anim">
+        <div class="lnum">04</div>
+        <span class="art">제13~19조 · 재정지원</span>
+        <h3>지자체·사업자에 대한 재정 지원 근거</h3>
+        <p>치유관광 사업을 하는 <strong>지방자치단체의 장</strong>, 치유관광사업자, 단체에 재정 지원 가능. 충남이 선도하면 국비를 가장 많이 확보.</p>
+      </div>
+      <div class="law-card anim">
+        <div class="lnum">05</div>
+        <span class="art">제17조 · 인력양성</span>
+        <h3>치유관광 전문인력 양성 지원기관 지정</h3>
+        <p>공주대 스마트의료웰니스관광대학원이 <strong>전문인력 양성 지원기관</strong>으로 지정될 수 있음. 충남 내 치유관광 인력 산업화 기반 구축.</p>
+      </div>
+      <div class="law-card anim">
+        <div class="lnum">06</div>
+        <span class="art">치유관광사업 등록</span>
+        <h3>치유관광사업 신규 업종 신설 및 등록 체계</h3>
+        <p>치유관광사업 <strong>새 업종 신설</strong>로 충남의 산림·온천·해양·농촌 치유 자원이 공식 치유관광사업으로 등록·지원받을 수 있는 경로 확보.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSETS -->
+<section class="asset-sec sec" id="assets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eye">// 충남 치유 자원 · Chungnam Healing Assets</div>
+      <h2 class="sec-h2">충남이 가진 세계 최고의<br>치유관광 자원들</h2>
+      <p class="sec-desc">충남은 이미 치유관광 대국의 자질을 갖추고 있다. 법만 기다리고 있었다.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="asset-grid">
+      <div class="asset-card anim">
+        <div class="asset-icon-box">🌊</div>
+        <div class="asset-body">
+          <h4>안면도·태안 해양 치유</h4>
+          <p>국내 최고 해양 치유 자원. 청정 해수욕장, 해양 솔향기, 안면도 자연휴양림의 해송림이 결합된 세계적 수준의 해양 웰니스 거점.</p>
+          <div class="asset-tags"><span class="atag">해양치유</span><span class="atag">솔숲 테라피</span><span class="atag">안면도휴양림</span></div>
+        </div>
+      </div>
+      <div class="asset-card anim">
+        <div class="asset-icon-box">♨️</div>
+        <div class="asset-body">
+          <h4>보령 머드·아산 온천 치유</h4>
+          <p>보령 세계적 수준 머드 자원과 아산 온양·도고·아산 온천. 글로벌 머드·온천 치유관광의 KPI를 K-MediWell 뇌과학으로 측정·인증.</p>
+          <div class="asset-tags"><span class="atag">보령머드</span><span class="atag">온양온천</span><span class="atag">해양머드</span></div>
+        </div>
+      </div>
+      <div class="asset-card anim">
+        <div class="asset-icon-box">🏯</div>
+        <div class="asset-body">
+          <h4>공주·부여 백제역사 문화 치유</h4>
+          <p>유네스코 백제역사유적지구. 1,500년 백제 문화의 정신성·예술성이 현대 치유관광과 융합되는 세계 유일의 역사문화 치유관광 콘텐츠.</p>
+          <div class="asset-tags"><span class="atag">유네스코유산</span><span class="atag">백제역사</span><span class="atag">문화치유</span></div>
+        </div>
+      </div>
+      <div class="asset-card anim">
+        <div class="asset-icon-box">🌲</div>
+        <div class="asset-body">
+          <h4>금강 수변·산림 자연 치유</h4>
+          <p>금강자연휴양림(269ha), 금강 수변 산책로, 청정 산림. 음이온이 풍부한 산림 환경과 금강 수변의 자연 치유력은 K-MediWell 핵심 플랫폼.</p>
+          <div class="asset-tags"><span class="atag">금강휴양림</span><span class="atag">산림치유</span><span class="atag">수변테라피</span></div>
+        </div>
+      </div>
+      <div class="asset-card anim">
+        <div class="asset-icon-box">🌾</div>
+        <div class="asset-body">
+          <h4>홍성·예산 치유농업·슬로푸드</h4>
+          <p>홍성 유기농업 벨트, 예산 사과, 청양 고추 등 충남 특산 치유 농산물 기반의 식이치유(정식이) 프로그램. 치유농업법과 시너지 효과.</p>
+          <div class="asset-tags"><span class="atag">치유농업</span><span class="atag">슬로푸드</span><span class="atag">식이치유</span></div>
+        </div>
+      </div>
+      <div class="asset-card anim">
+        <div class="asset-icon-box">🎓</div>
+        <div class="asset-body">
+          <h4>공주대 스마트의료웰니스관광대학원</h4>
+          <p>K-MediWell 연구그룹과 자연치유관광포럼을 보유한 충남의 치유관광 두뇌. 전문인력 양성·뇌과학 연구·글로벌 수출의 허브 기능 수행.</p>
+          <div class="asset-tags"><span class="atag">K-MediWell</span><span class="atag">K-BEPC</span><span class="atag">뇌과학</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5대 전략 -->
+<section class="strategy-sec sec" id="strat">
+  <div class="wrap">
+    <div class="sec-head dark-head">
+      <div class="sec-eye">// 5대 전략 · Five Core Strategies</div>
+      <h2 class="sec-h2">충남 치유관광 대국화<br>5대 핵심 전략</h2>
+      <p class="sec-desc">2026년부터 2030년까지, 단계적이고 과학적으로 추진하는 충남 치유관광 마스터플랜.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="strat-cards">
+      <div class="strat-card anim">
+        <span class="strat-icon">⚖️</span>
+        <div class="strat-num">01</div>
+        <div class="strat-title">법제도<br>선점 전략</div>
+        <div class="strat-desc">치유관광산업지구 전국 최초 지정 신청, 법적 우선권 선점</div>
+      </div>
+      <div class="strat-card anim">
+        <span class="strat-icon">🧠</span>
+        <div class="strat-num">02</div>
+        <div class="strat-title">뇌과학<br>차별화 전략</div>
+        <div class="strat-desc">K-MediWell EEG 측정, 치유관광 효과를 데이터로 증명</div>
+      </div>
+      <div class="strat-card anim">
+        <span class="strat-icon">🗺️</span>
+        <div class="strat-num">03</div>
+        <div class="strat-title">권역별<br>특화 전략</div>
+        <div class="strat-desc">해양·온천·산림·역사문화·농업 5개 권역 치유관광 브랜드화</div>
+      </div>
+      <div class="strat-card anim">
+        <span class="strat-icon">👩‍🎓</span>
+        <div class="strat-num">04</div>
+        <div class="strat-title">인력양성<br>허브 전략</div>
+        <div class="strat-desc">공주대 대학원 연계 충남형 치유관광 전문인력 1,000명 양성</div>
+      </div>
+      <div class="strat-card anim">
+        <span class="strat-icon">🌏</span>
+        <div class="strat-num">05</div>
+        <div class="strat-title">글로벌<br>수출 전략</div>
+        <div class="strat-desc">K-MediWell 브랜드, 충남 치유관광을 세계시장으로 확장</div>
+      </div>
+    </div>
+    <div class="strat-detail">
+      <div class="strat-detail-item anim">
+        <h4>📋 법제도 선점 전략 세부 과제</h4>
+        <ul>
+          <li>취임 즉시 치유관광산업지구 지정 신청서 준비 착수</li>
+          <li>안면도·공주·보령 3개소 동시 신청으로 전국 최다 지구 확보</li>
+          <li>충남형 치유관광산업지구 발전계획 수립 (법 제20조)</li>
+          <li>우수치유관광시설 인증 대상 시설 100개소 선정·지원</li>
+          <li>치유관광사업 등록 지원센터 충남 3개소 설치</li>
+          <li>도청 내 치유관광산업과(가칭) 전담부서 신설</li>
+        </ul>
+      </div>
+      <div class="strat-detail-item anim">
+        <h4>🧠 뇌과학 차별화 전략 세부 과제</h4>
+        <ul>
+          <li>공주대 K-MediWell팀과 충남도 공식 연구협약 체결</li>
+          <li>EEG 뇌파 측정 치유관광 효과 검증 시스템 구축</li>
+          <li>K-BEPC(뇌에너지 전문가) 충남 인증센터 운영</li>
+          <li>국악호흡명상·오정법 프로그램 충남 치유관광 표준화</li>
+          <li>뇌과학 기반 치유관광 논문·특허 충남 지식재산화</li>
+          <li>충남 치유관광 빅데이터 플랫폼 구축·운영</li>
+        </ul>
+      </div>
+      <div class="strat-detail-item anim">
+        <h4>🗺️ 권역별 특화 전략 세부 과제</h4>
+        <ul>
+          <li>안면도·태안: 해양치유관광 거점 — 해수·솔향 프로그램</li>
+          <li>보령·서천: 머드·해양치유 — 세계 최고 머드치유 센터</li>
+          <li>공주·부여: 백제문화 역사치유 — 유네스코 연계 명상</li>
+          <li>아산: 온천치유 — 온양·도고 온천 K-MediWell 프로그램</li>
+          <li>홍성·예산: 치유농업 — 슬로푸드·정식이 체험 패키지</li>
+          <li>논산·계룡: 산림치유 — 계룡산 산림 명상·트레킹 치유</li>
+        </ul>
+      </div>
+      <div class="strat-detail-item anim">
+        <h4>🌏 글로벌 수출 전략 세부 과제</h4>
+        <ul>
+          <li>충남 치유관광 eBook 10개 언어 제작·글로벌 플랫폼 등재</li>
+          <li>주한 외국 대사관·한국 해외 대사관 네트워크 홍보</li>
+          <li>일본·중국·동남아 K-MediWell 치유관광 팸투어 연 4회</li>
+          <li>해외 K-MediWell 충남 센터 2030년까지 5개국 설립</li>
+          <li>글로벌웰니스연구소(GWI) 파트너십 체결·통계 등재</li>
+          <li>K-MediWell 충남 브랜드 국제상표 등록</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="prog-sec sec" id="prog">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eye">// 핵심 프로그램 · Flagship Programs</div>
+      <h2 class="sec-h2">K-MediWell 충남 치유관광<br>4단계 표준 프로세스</h2>
+      <p class="sec-desc">뇌파로 시작하고 뇌파로 마무리한다. 느낌이 아닌 데이터가 치유를 증명하는 세계 최초의 여행.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="prog-flow">
+      <div class="prog-step">
+        <div class="prog-circle">
+          <div class="pstep">STEP 1</div>
+          <div style="font-size:30px">🔬</div>
+        </div>
+        <h4>진단 · 뇌파 측정</h4>
+        <p>EEG 측정<br>K-BEPC 상담<br>맞춤 설계</p>
+      </div>
+      <div class="prog-step">
+        <div class="prog-circle">
+          <div class="pstep">STEP 2</div>
+          <div style="font-size:30px">🌿</div>
+        </div>
+        <h4>치유 · 오정법</h4>
+        <p>정호흡·정활동<br>정마음·정수면<br>정식이</p>
+      </div>
+      <div class="prog-step">
+        <div class="prog-circle">
+          <div class="pstep">STEP 3</div>
+          <div style="font-size:30px">🌊</div>
+        </div>
+        <h4>회복 · 자연 치유</h4>
+        <p>해양·산림·온천<br>백제문화 명상<br>치유농업 식이</p>
+      </div>
+      <div class="prog-step">
+        <div class="prog-circle">
+          <div class="pstep">STEP 4</div>
+          <div style="font-size:30px">📊</div>
+        </div>
+        <h4>측정 · 인증 수료</h4>
+        <p>재측정 비교<br>효과 리포트<br>공식 인증서</p>
+      </div>
+    </div>
+    <div class="prog-detail">
+      <div class="prog-detail-card anim">
+        <h4><span>🌊</span>안면도 해양 K-MediWell 프로그램</h4>
+        <p>해수 테라피(Thalassotherapy)와 안면도 해송림 산림욕을 결합한 세계적 수준의 해양 치유 패키지. 입소·퇴소 시 EEG 뇌파 측정으로 해양 치유 효과를 과학적으로 증명. 국악호흡명상을 해안에서 실시하여 파도 리듬과 장단의 공명 효과를 활용.</p>
+        <div class="prog-tag-row"><span class="ptag">2박3일</span><span class="ptag">해양치유</span><span class="ptag">뇌파측정</span><span class="ptag">국악명상</span></div>
+      </div>
+      <div class="prog-detail-card anim">
+        <h4><span>♨️</span>보령·아산 머드·온천 K-MediWell 프로그램</h4>
+        <p>보령 머드의 미네랄 치유력과 온천수의 뇌 릴랙스 효과를 EEG 뇌파로 측정·인증. 세계 최초 머드·온천 치유관광 과학적 효과 데이터 구축. 충남 머드를 국제 치유관광 브랜드로 격상시키는 핵심 프로그램.</p>
+        <div class="prog-tag-row"><span class="ptag">1박2일</span><span class="ptag">머드치유</span><span class="ptag">온천테라피</span><span class="ptag">과학인증</span></div>
+      </div>
+      <div class="prog-detail-card anim">
+        <h4><span>🏯</span>공주·부여 백제 역사문화 치유 프로그램</h4>
+        <p>유네스코 세계문화유산 백제역사유적지구에서 진행하는 역사문화 치유관광. 1,500년 백제의 정신과 예술이 품은 치유의 힘을 현대적 명상 프로그램으로 재해석. FAWA 명상과 백제 불교 명상의 융합으로 세계 유일 콘텐츠 구현.</p>
+        <div class="prog-tag-row"><span class="ptag">2박3일</span><span class="ptag">역사치유</span><span class="ptag">FAWA명상</span><span class="ptag">유네스코</span></div>
+      </div>
+      <div class="prog-detail-card anim">
+        <h4><span>🌾</span>홍성·예산 치유농업 슬로푸드 프로그램</h4>
+        <p>홍성 유기농 벨트에서 진행하는 치유농업 체험. 씨앗부터 식탁까지 직접 경험하는 정식이(正食餌) 프로그램. 동의보감의 식치(食治) 철학을 현대적으로 재해석. 치유농업법과 치유관광산업법의 시너지로 가장 한국적인 치유관광 패키지 구현.</p>
+        <div class="prog-tag-row"><span class="ptag">당일·1박</span><span class="ptag">치유농업</span><span class="ptag">정식이</span><span class="ptag">동의보감</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE -->
+<section class="zone-sec sec" id="zone">
+  <div class="wrap">
+    <div class="sec-head dark-head">
+      <div class="sec-eye">// 치유관광산업지구 · Healing Tourism Districts</div>
+      <h2 class="sec-h2">충남 치유관광산업지구<br>3+2 권역 지정 전략</h2>
+      <p class="sec-desc">전국 최초·최다 치유관광산업지구를 충남에 집중 지정하여 충남을 치유관광의 수도로 만든다.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="zone-grid">
+      <div class="zone-card anim">
+        <span class="zi">🌊</span>
+        <h4>제1지구 · 태안·안면도 해양치유관광지구</h4>
+        <div class="loc">태안군 안면읍 일원 · 1순위 신청</div>
+        <p>국내 최고 해양 치유 자원. 안면도 자연휴양림(해송림) + 서해안 청정 해양 + 국립공원. 연간 방문자 600만 명 기반 위에 치유관광산업지구 지정으로 고부가 전환.</p>
+      </div>
+      <div class="zone-card anim">
+        <span class="zi">🏯</span>
+        <h4>제2지구 · 공주·부여 백제역사 치유관광지구</h4>
+        <div class="loc">공주시·부여군 유네스코 유적 일원 · 1순위 신청</div>
+        <p>유네스코 세계문화유산 + K-MediWell 연구 거점(공주대) + 금강 수변 자연. 역사문화 치유관광의 세계 최초 모델. 충남 치유관광 두뇌와 심장이 이곳에 있다.</p>
+      </div>
+      <div class="zone-card anim">
+        <span class="zi">♨️</span>
+        <h4>제3지구 · 보령·아산 온천·머드 치유관광지구</h4>
+        <div class="loc">보령시·아산시 일원 · 조기 신청</div>
+        <p>세계 3대 머드 자원(보령) + 온양·도고·아산 온천. K-MediWell 뇌과학으로 머드·온천 치유 효과를 세계 최초로 과학 인증. 글로벌 머드·온천 치유관광 표준 수출.</p>
+      </div>
+      <div class="zone-card anim">
+        <span class="zi">🌾</span>
+        <h4>제4지구 · 홍성·예산 치유농업 웰니스지구</h4>
+        <div class="loc">홍성군·예산군 일원 · 단계적 신청</div>
+        <p>충남 유기농업 벨트 + 내포 문화권 + 슬로시티 홍동. 치유농업법과 치유관광산업법 시너지로 농촌형 치유관광의 전국 표준 모델. 치유농업+식이치유 통합 패키지.</p>
+      </div>
+      <div class="zone-card anim">
+        <span class="zi">🌲</span>
+        <h4>제5지구 · 금강·계룡 산림치유 웰니스지구</h4>
+        <div class="loc">계룡시·논산시 계룡산 일원 · 단계적 신청</div>
+        <p>계룡산 국립공원 + 금강 수변 + 논산 연무대 웰니스. 계룡산의 정신적 치유력과 K-MediWell 명상 프로그램의 결합. 육군·공군·해군 장병 치유관광 연계 가능.</p>
+      </div>
+      <div class="zone-card anim" style="border-color:rgba(212,160,23,.3);">
+        <span class="zi">🎯</span>
+        <h4>충남 치유관광산업지구 신청 로드맵</h4>
+        <div class="loc" style="color:var(--gold3)">2026–2030 순차 추진 계획</div>
+        <p><strong style="color:rgba(255,255,255,.8);">1단계(2026):</strong> 안면도·공주부여 동시 신청<br><strong style="color:rgba(255,255,255,.8);">2단계(2027):</strong> 보령아산 추가 신청<br><strong style="color:rgba(255,255,255,.8);">3단계(2028):</strong> 홍성예산·금강계룡 완성<br>→ 전국 최다 5개 지구 보유 목표</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="time-sec sec" id="time">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eye">// 추진 로드맵 · Implementation Roadmap</div>
+      <h2 class="sec-h2">2026년 6월 3일 이후<br>즉각 실행하는 단계별 계획</h2>
+      <p class="sec-desc">선거 공약이 아닌 실행 계획이다. 법, 자원, 연구팀 모두 준비되어 있다.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-box anim">
+          <div class="tl-date">2026. 4. 9 — 이미 시행</div>
+          <h4>치유관광산업법 시행 — 법적 기반 완성</h4>
+          <p>대한민국 최초 치유관광 전용 법률 시행. 치유관광산업지구 지정 신청권이 시·도지사에게 부여됨. 충남이 선제 준비를 완료한 상태.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-box anim">
+          <div class="tl-date">2026. 6. 3 — D-Day</div>
+          <h4>충남도지사 당선 · 즉각 추진팀 구성</h4>
+          <p>당선 익일 K-MediWell 공주대팀과 협력 협약 체결. 치유관광산업지구 신청 TF팀 구성. 안면도·공주부여 지구 지정 신청서 작성 착수.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-box anim">
+          <div class="tl-date">2026. 7–9월</div>
+          <h4>전국 1호 치유관광산업지구 신청 제출</h4>
+          <p>안면도 해양치유관광지구 + 공주부여 백제역사 치유관광지구 동시 문체부 신청. 지구 내 우수치유관광시설 인증 후보 100개소 선정 착수.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-box anim">
+          <div class="tl-date">2026. 10–12월</div>
+          <h4>문체부 치유관광산업지구 1차 공식 지정</h4>
+          <p>충남 2개 지구 문체부 공식 지정 획득. K-MediWell 뇌과학 치유 파일럿 프로그램 시작. EEG 측정 데이터 수집·논문 발표.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-box anim">
+          <div class="tl-date">2027년</div>
+          <h4>충남 치유관광 전면 운영 · 전국 브랜드화</h4>
+          <p>5개 권역 치유관광 프로그램 풀 오픈. 치유관광 전문인력 300명 양성 완료. 보령아산 3번째 지구 신청. 글로벌 K-MediWell 플랫폼 론칭.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="background:var(--gold2)"></div>
+        <div class="tl-box anim" style="border-top:3px solid var(--gold)">
+          <div class="tl-date" style="color:var(--gold)">2028–2030년</div>
+          <h4>충남 = 대한민국 치유관광 수도 · 글로벌 수출</h4>
+          <p>전국 최다 5개 치유관광산업지구 완성. 연간 치유관광객 30만 명. 전문인력 1,000명 양성. 해외 K-MediWell 충남 센터 5개국 설립. 글로벌 웰니스 연구소(GWI) 파트너 등재.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="budget-sec sec" id="budget">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eye">// 사업 예산 · Investment Plan</div>
+      <h2 class="sec-h2">현실적 투자로 만드는<br>지속 가능한 치유관광 산업</h2>
+      <p class="sec-desc">토목·개발 예산 없이 충남이 가진 자원에 지식과 시스템을 더하는 고효율 투자.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="budget-wrap">
+      <table class="btable">
+        <thead>
+          <tr>
+            <th>구분</th><th>세부 항목</th><th>예산(백만원)</th><th>재원</th><th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="cat" rowspan="3">지구 지정·인프라</td><td>치유관광산업지구 2개소 기반 시설 구축</td><td class="amt">2,000</td><td>국비 70%</td><td>안면도·공주부여</td></tr>
+          <tr><td>우수치유관광시설 인증·리노베이션 지원</td><td class="amt">1,000</td><td>국비·도비</td><td>100개소</td></tr>
+          <tr><td>EEG 뇌파 측정 스마트 치유 시스템</td><td class="amt">500</td><td>연구비</td><td>권역별 설치</td></tr>
+          <tr><td class="cat" rowspan="2">전문인력 양성</td><td>K-MediWell 치유관광 전문가 양성(공주대)</td><td class="amt">600</td><td>국비·도비</td><td>K-BEPC 인증 포함</td></tr>
+          <tr><td>권역별 치유관광 현장 인력 교육</td><td class="amt">400</td><td>도비</td><td>300명/년</td></tr>
+          <tr><td class="cat" rowspan="2">콘텐츠·연구</td><td>충남형 K-MediWell 프로그램 개발</td><td class="amt">500</td><td>연구과제</td><td>5개 권역</td></tr>
+          <tr><td>글로벌 eBook·다국어 플랫폼 개발</td><td class="amt">300</td><td>민간투자</td><td>10개 언어</td></tr>
+          <tr><td class="cat">홍보·마케팅</td><td>국내외 충남 치유관광 브랜딩·홍보</td><td class="amt">500</td><td>관광기금</td><td>한국관광공사 연계</td></tr>
+          <tr><td class="cat">글로벌 수출</td><td>해외 K-MediWell 충남 센터 설립 지원</td><td class="amt">700</td><td>민간·국비</td><td>2개국 1단계</td></tr>
+        </tbody>
+        <tbody class="total">
+          <tr><td colspan="2"><strong>합계 (2026–2027 1단계)</strong></td><td class="amt">6,500</td><td>국비·도비·민간</td><td>연간 30억+ 수익 목표</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="budget-note anim">
+      💡 <strong>충남 치유관광의 경제학:</strong> 65억 원(6,500백만 원) 투자로 연간 치유관광객 10만 명, 직접 수익 30억 원+, 일자리 500개+ 창출. 1인당 치유관광 소비 30만~100만 원 기준 연간 300억~1,000억 원 지역 경제 파급 효과. 2028년 이후 민간 투자 유입으로 도 재정 부담 없는 자립형 산업 구조 완성. 기존 관광 인프라 토목 투자 대비 1/50 수준의 투자로 10배 이상의 부가가치 창출 목표.
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact-sec sec" id="impact">
+  <div class="wrap">
+    <div class="sec-head dark-head">
+      <div class="sec-eye">// 기대 효과 · Expected Outcomes</div>
+      <h2 class="sec-h2">충남이 치유관광 대국이 되면<br>무엇이 달라지는가</h2>
+      <p class="sec-desc">숫자 뒤에는 충남 시민의 삶이 있다. 일자리, 소득, 자부심이 달라진다.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card anim">
+        <div class="big">5개</div>
+        <div class="unit">치유관광산업지구</div>
+        <p>전국 최다 지구 보유<br>2030년까지 완성 목표</p>
+      </div>
+      <div class="impact-card anim">
+        <div class="big">30만</div>
+        <div class="unit">연간 치유관광객 (2030)</div>
+        <p>외국인 포함 충남 치유관광<br>방문객 대폭 증가</p>
+      </div>
+      <div class="impact-card anim">
+        <div class="big">1,000명</div>
+        <div class="unit">치유관광 전문인력</div>
+        <p>K-BEPC·산림치유사·<br>온천치유사 등 양성</p>
+      </div>
+      <div class="impact-card anim">
+        <div class="big">1조</div>
+        <div class="unit">경제 파급 효과</div>
+        <p>치유관광 소비 + 관련<br>산업 연계 효과(2030)</p>
+      </div>
+      <div class="impact-card anim">
+        <div class="big">5개국</div>
+        <div class="unit">해외 K-MediWell 센터</div>
+        <p>충남 치유관광<br>글로벌 수출 거점</p>
+      </div>
+      <div class="impact-card anim">
+        <div class="big">#1</div>
+        <div class="unit">전국 치유관광 표준</div>
+        <p>문체부 기본계획 내<br>충남 모델 전국 확산</p>
+      </div>
+      <div class="impact-card anim">
+        <div class="big">30%↓</div>
+        <div class="unit">치유 스트레스 지수</div>
+        <p>EEG 뇌파 측정 기반<br>과학적 효과 입증</p>
+      </div>
+      <div class="impact-card anim">
+        <div class="big">∞</div>
+        <div class="unit">K-치유 충남 브랜드</div>
+        <p>K-팝·K-뷰티 이어<br>K-힐링 충남 시대</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing" id="close">
+  <div class="wrap">
+    <div class="closing-q">
+      <div class="qm">"</div>
+      <blockquote>
+        충청남도는 이미 치유관광 대국의 자원을 모두 갖추고 있습니다.<br>
+        부족한 것은 오직 하나, <strong style="color:var(--gold3)">선제적 실행력</strong>입니다.<br>
+        법이 만들어진 지금, 충남이 먼저 움직이면<br>
+        충남이 <strong style="color:var(--gold3)">대한민국 치유관광의 수도</strong>가 됩니다.
+      </blockquote>
+      <cite>— K-MediWell 프로젝트팀 · 국립공주대학교 스마트의료웰니스관광대학원</cite>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">충남도지사 후보 선공공약 제안서</div>
+      <div class="sig-org">국립공주대학교 스마트의료웰니스관광대학원</div>
+      <div class="sig-org">K-MediWell 연구그룹 · 자연치유관광포럼</div>
+      <div class="sig-name">책임교수 : 이용근 교수 (관광경영학과)</div>
+      <div class="sig-name">협력기관 : K-MediWell 글로벌 프로젝트팀</div>
+      <div class="sig-date">2026년 6월 3일 지방선거 선공공약 제안</div>
+    </div>
+  </div>
+</section>
+
+<script>
+// NAV
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('on',scrollY>80)});
+
+// Scroll anim
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
